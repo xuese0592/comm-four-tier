@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><title>沟通四段位练习体系 - 生成Word</title>
+<style>body{font-family:"Microsoft YaHei",sans-serif;max-width:700px;margin:60px auto;padding:20px;color:#333}h1{color:#1F4E79;font-size:22px}p{line-height:1.8;color:#555}button{margin-top:20px;padding:14px 40px;font-size:16px;background:#1F4E79;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:"Microsoft YaHei",sans-serif}button:hover{background:#163A5C}.info{background:#F0F7FF;padding:16px;border-radius:6px;margin:20px 0;font-size:14px}.done{display:none;color:#2E7D32;font-weight:bold;margin-top:16px}</style></head><body>
+<h1>📄 沟通四段位练习体系（独立版）</h1>
+<p>罗砚职场写作 + 脱不花沟通训练营 | 入门→进阶→高阶→大师 | 独立于项目管理体系</p>
+<div class="info"><strong>文档包含：</strong><br>• 四段位总览<br>• 每段位：学习目标 → 核心公式 → 每日/每周练习 → 升段自检<br>• 17个核心沟通公式速查表<br>• 罗砚写作四件套</div>
+<button onclick="generate()">⬇ 生成并下载 Word 文档</button><div id="done" class="done">✅ 已生成，下载中...</div>
+<script>
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+const F='微软雅黑',H1='1F4E79',H2='333',W=9026;
+function h1(t){return`<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:spacing w:before="360" w:after="160"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:b/><w:sz w:val="32"/><w:color w:val="${H1}"/></w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r></w:p>`}
+function h2(t){return`<w:p><w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="240" w:after="120"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:b/><w:sz w:val="28"/><w:color w:val="${H1}"/></w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r></w:p>`}
+function h3(t){return`<w:p><w:pPr><w:spacing w:before="200" w:after="100"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:b/><w:sz w:val="24"/><w:color w:val="${H2}"/></w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r></w:p>`}
+function p(t,b){return`<w:p><w:pPr><w:spacing w:after="80" w:line="360"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:sz w:val="22"/>${b?'<w:b/>':''}</w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r></w:p>`}
+function pi(t){return`<w:p><w:pPr><w:spacing w:after="60" w:line="340"/><w:ind w:left="360"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r></w:p>`}
+function boldP(t){return p(t,true)}
+
+function tbl(headers,rows,colW){
+  const w=colW||headers.map(()=>Math.floor(W/headers.length));
+  let x=`<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:color="BBBBBB"/><w:bottom w:val="single" w:sz="4" w:color="BBBBBB"/><w:left w:val="single" w:sz="4" w:color="BBBBBB"/><w:right w:val="single" w:sz="4" w:color="BBBBBB"/></w:tblBorders></w:tblPr><w:tblGrid>${w.map(v=>`<w:gridCol w:w="${v}"/>`).join('')}</w:tblGrid>`;
+  x+=`<w:tr>${headers.map((h,i)=>`<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/><w:shd w:val="clear" w:fill="${H1}"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:b/><w:sz w:val="20"/><w:color w:val="FFFFFF"/></w:rPr><w:t xml:space="preserve">${esc(h)}</w:t></w:r></w:p></w:tc>`).join('')}</w:tr>`;
+  rows.forEach((r,ri)=>{const sh=ri%2==0?'F8F9FA':'';x+=`<w:tr>${r.map((c,i)=>{const a=i===0?'left':'center';return`<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/>${sh?`<w:shd w:val="clear" w:fill="${sh}"/>`:''}</w:tcPr><w:p><w:pPr><w:jc w:val="${a}"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">${esc(c)}</w:t></w:r></w:p></w:tc>`}).join('')}</w:tr>`});
+  return x+'</w:tbl>';
+}
+
+function tierBlock(emoji,tier,exp,goal,methods,daily,weekly,checklist){
+  return h1(`${emoji} ${tier}段位：${exp}`)+
+    h3('学习目标')+pi(goal)+
+    h3('核心公式与方法')+methods.map(m=>`<w:p><w:pPr><w:spacing w:after="60" w:line="340"/><w:ind w:left="360"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:b/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">${esc(m.title)}</w:t></w:r><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">：${esc(m.desc)}</w:t></w:r><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:sz w:val="20"/><w:color w:val="999999"/></w:rPr><w:t xml:space="preserve">  —${esc(m.src)}</w:t></w:r></w:p>`).join('')+
+    h3('🏋️ 每日练习（选1项）')+tbl(['练习','怎么做','来源'],daily,[2500,5026,1500])+
+    h3('🏋️ 每周练习')+tbl(['练习','怎么做','来源'],weekly,[2500,5026,1500])+
+    h3('✅ 升段自检')+checklist.map(t=>pi('☐ '+t)).join('');
+}
+
+function doc(){
+  return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>
+<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="600"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:b/><w:sz w:val="44"/><w:color w:val="${H1}"/></w:rPr><w:t xml:space="preserve">沟通四段位练习体系</w:t></w:r></w:p>
+<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:sz w:val="24"/><w:color w:val="666666"/></w:rPr><w:t xml:space="preserve">罗砚职场写作 + 脱不花沟通训练营  |  入门→进阶→高阶→大师</w:t></w:r></w:p>
+<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="400"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:sz w:val="20"/><w:color w:val="999999"/></w:rPr><w:t xml:space="preserve">2026年5月  |  独立于项目管理体系</w:t></w:r></w:p>
+
+${p('沟通不是天赋，是可以刻意练习的技能。本体系从罗砚职场写作训练营和脱不花沟通训练营提炼出17个核心公式，按四个段位组织——从"能把话说清楚"到"能影响组织沟通文化"。')}
+
+${h1('段位总览')}
+${tbl(['段位','经验','标志','核心场景'],['🟢 入门','0-1年','敢开口、不出错、有礼貌','破冰/赞美/安慰/即兴发言/求助'],['🔵 进阶','1-3年','能写会说，每次沟通导向行动','写作四件套/目标感/建设性/批评/提意见/主持会议/道歉/拒绝'],['🟣 高阶','3-5年','能影响人，能处理复杂博弈','激励/说服/辅导/绩效谈话/调节矛盾/承接者法则/终结者法则'],['🏆 大师','5年+','在任何场景中自然展现开放性+目标感+建设性','工程思维、三大能力融合、塑造沟通文化']])}
+
+${tierBlock('🟢','入门','敢开口，不出错，有礼貌',
+  '在任何工作场景中能自如开口。掌握破冰、赞美、安慰、即兴发言、求助五大基础技能。让人跟你相处舒服。',
+  [{title:'破冰三步法',desc:'双线定位（经线"我是谁"+纬线"共同关系"）→展现关切→把自己的一部分交给对方。第二天再互动一次对抗记忆曲线。',src:'第07讲 卡位'},
+   {title:'赞美九字箴言',desc:'轻轻地（不造成负担）、深深地（把对方优点嵌入你的生命）、常常地（任何场景都给正反馈）。核心句式："你这样做特别好，因为它帮我在XX场景里解决了XX问题。"',src:'第08讲 追光'},
+   {title:'安慰公式',desc:'轻度介入 + 提供支持。对方没表露需求就不主动。介入时表达："我会陪着你"+"你需要我做点什么？"。禁用"别难过了/会好起来的"。',src:'第12讲 支持'},
+   {title:'即兴发言公式',desc:'万能开头（自黑式自我介绍+赞美一个细节）→谈感受（"我今天很受启发"）或谈行动（"我回去要干一件事"）。现场记笔记是被点名时的救命稻草。',src:'第21讲 备场'},
+   {title:'求助公式',desc:'别人帮得了 + 自己值得帮。先干为敬（展示已做了99%的努力）。领情不说"下次我也帮你"，说"有什么用得着我的地方别客气"。',src:'第19讲 示弱'}],
+  [['破冰实战','今天认识一个人，用"双线定位"做30秒自我介绍，第二天发一句跟进','第07讲'],['赞美练习','每天至少对一个同事用"差异+行为"方式赞美一次','第08讲'],['摸机率归零','下次跟人说话时把手机放下，升级"嗯度"到自然回应','第08讲'],['万能开头储备','写下3个自己的万能开头（自黑式+赞美细节式）','第21讲'],['安慰模板','存一条微信模板："刚听说……我也不知道该帮什么，反正我这有几个便利，随时找我"','第12讲']],
+  [['即兴发言模拟','参加任意活动前，预设可能被点名，现场记笔记，准备3句话','第21讲'],['赞美进阶','把一句"你真棒"升级为"你的XX帮我在XX场景里解决了XX问题"','第08讲'],['求助演练','梳理通讯录找一个"救生员"（了解你+无直接利害+枢纽型），做一次"先展示努力再求助"的沟通','第19讲'],['破冰跟进','上周新认识的人，本周发一条轻量级跟进消息','第07讲'],['自我介绍迭代','对比自己上次的自我介绍和双线定位版，差异在哪里？','第07讲']],
+  ['能在30秒内完成一次让对方记住你的自我介绍','每天至少对一个人做了真诚的赞美（不是敷衍的"不错"）','被突然点名时能不慌不忙说3句话','微信里存了至少3条不同场景的安慰模板','通讯录里至少有2个"救生员"级别的关系'],
+
+<w:p/>)}
+
+${tierBlock('🔵','进阶','能写会说，次次导向行动',
+  '能用罗砚四件套写出让老板快速决策的文档。掌握目标感（每提目标必带方案）和建设性（每次沟通必导向行动）。能处理批评、提意见、主持会议、道歉、拒绝等中度难度沟通场景。',
+  [{title:'罗砚写作四件套',desc:'工作计划=关联组织目标+SMART量化+进度表。年终述职=工作总结+能力盘点+明年计划（面向明年做竞聘）。申请=资源回报+风险提示（不写"我要什么"写"资源能带来什么新价值"）。项目复盘=定义问题+操作步骤+决策依据+正反案例（留给下一次继任者的攻略）。',src:'罗砚职场写作'},
+   {title:'目标感公式',desc:'方案力。每提出一个目标，配套一个方案。核心句型："我们有一个目标要达成，对此我有一个方案。"让领导做选择题而非问答题。不说"您周四有空吗"，说"上次您说的客户周四来北京了，您中午吃饭还是下午喝咖啡见？"',src:'第05讲'},
+   {title:'建设性公式',desc:'把沟通导向行动。推进句式："来，我们抓抓落实。"（或年轻人版："今天收获特别大，看看有什么我来跟进一下。"）戒掉"烦死了/讨厌/无聊"等为不行动找借口的负面口头禅。',src:'第06讲'},
+   {title:'批评（刷新）公式',desc:'控制环境（一对一私下）+定义问题（开门见山+五连问"当时发生了什么→你怎么看→试了什么办法→我可以帮你做什么→还有吗"）+刷新动作（告诉他怎么做才对）+设定反馈点+完成重启（让他带着目标走而非带着批评走）。',src:'第13讲'},
+   {title:'提意见（直给）公式',desc:'先定义双方关系（"我是自己人，利益攸关"）→提供具体建议。事前先问对方是否需要，预约时间，打草稿（事实/情绪/目标三栏）。开口说"我想提个建议"而非"我想提个意见"。',src:'第14讲'},
+   {title:'主持会议（控场）公式',desc:'行为设计（场地/时间/环境/规则）+控场（会前积极跑动→开场自我赋能→会中敢于干预→结束语定调）。80%的沟通在会前完成。结束语只口述会议纪要，宣布散会后再谈感受。',src:'第16讲'},
+   {title:'道歉（承诺）公式',desc:'关闭过去（完全接纳对方情绪，肯定感受合理性，绝不说否定句）+开启未来（我学到了什么+我接下来怎么办+上个请教+小礼物）。能面谈不打电话，能打电话不发微信。',src:'第17讲'},
+   {title:'拒绝（洗牌）公式',desc:'第一时间+第一人称开门见山（"这事我配合不了"+1个理由）→移花接木Yes,if（"我明天开始配合行不行"）。被拒绝时不说"那好吧"，说"完全理解，我再想别的办法"。',src:'第20讲'}],
+  [['目标感前置','每次向上沟通前写下"我们有一个目标要达成，对此我有一个方案"','第05讲'],['建设性收尾','每次会议结束时说一句"来，我们抓抓落实，总结三个行动项"','第06讲'],['负面口头禅审计','问身边人"我有没有让人讨厌的口头禅"，记录并戒掉','第06讲'],['写作重构','拿一份自己写的文档，用罗砚公式重写（不是"我做了什么"→"这带来什么价值"）','罗砚写作']],
+  [['述职重写','用"组织目标→个人目标→关键证据"句式重写一段工作总结','罗砚写作'],['批评实战','下次需要批评时，先在脑子里走一遍五步法，再开口','第13讲'],['提意见准备','准备一次提意见：先写草稿（事实/情绪/目标），开口用"我想提个建议"','第14讲'],['会议主持','主持一次会议：会前跟领导对齐，设计场地/规则，结束时口述纪要','第16讲'],['拒绝演练','练习一次"第一时间+第一人称"拒绝，并给出一个替代方案','第20讲'],['申请改写','把自己的升职/资源申请改写：去掉空话，加上"上任后能带来的新增价值"','罗砚写作'],['复盘清单体','选一个完成的项目，用清单体写出操作步骤（每一步都导向行动）','罗砚写作']],
+  ['能用罗砚四件套独立写出合格的工作计划/述职/申请/复盘','每次向上沟通都带了方案（不是光提需求）','最近一次批评用"刷新"替代了"指责"，对方带着目标走了','最近一次拒绝做到了第一时间+第一人称，没拖延','主持过一次从头到尾不跑题的会议','做过一次完整的道歉：关闭过去+开启未来，双方关系没有恶化'],
+
+<w:p/>)}
+
+${tierBlock('🟣','高阶','能影响人，能处理复杂博弈',
+  '能通过激励和辅导培养人。能靠强准备+吹风慢熬说服关键干系人。能做好绩效谈话，能调解团队矛盾。向上成为"承接者"（主动接收、转化、落地），对外成为"代言者"。每次沟通形成闭环（终结者法则）。',
+  [{title:'激励（建模）公式',desc:'赞美+行为建模。核心句式："你做得真好，请问你是怎么做到的？"把指向天赋的表扬（"脑子灵活"）转化为指向方法的激励（"管理供应商真有办法，怎么做到的？"）。激励的升级路径：随口表扬→请教秘诀→约领导时间汇报→全公司分享→用名字命名。',src:'第09讲'},
+   {title:'说服（击穿）公式',desc:'自己说话有分量+击穿对方心理阈值。强准备三件套：研究年度计划（理解对方目标）+收集最佳实践（别人干成了吗）+制定行动方案承诺关键成果。吹风（正式说服前非正式沟通融入对方意见）+慢熬（对方没说行就是不行，不断挖掘"您觉得应该怎么改善"）。可视化比数据有力。',src:'第10讲'},
+   {title:'辅导（结界）公式',desc:'植入目标（"你可以更好，所以我来教你"而非"你不对我来教你"）+发现盲区（默认对方是不会而非不愿，用乔哈里窗定位真正盲区）。创建结界（"来，你先把手头事放下，咱们不差这5分钟"）。绝不教价值观，只教行动方法。',src:'第11讲'},
+   {title:'绩效谈话（透明）公式',desc:'透明化+换框架。开场："满分10分你给自己打几分？"用不同分制制造超脱感。小数点反馈法（精确到.23制造认知失调）。趁注意力高度集中时换框架——给他讲公司大局、战略目标、部门新定位。收尾让对方总结+发邮件留证据。',src:'第15讲'},
+   {title:'调节矛盾（补网）公式',desc:'释放情绪（引导对方一次性说完，平静倾听）→否定情绪（"你说痛快了？但你陷在情绪里，可能忘了你到底想要什么"）→重建目标（封闭性问题逼问"你来这公司最早是为了什么"）→最小改善（设一个与矛盾无关的小行动，把对方送回原轨道）。记住：是补网不是解扣——以自己为中心节点修补关系网络。',src:'第18讲'},
+   {title:'承接者法则',desc:'向上沟通的主动性框架——将自己的目标转化为领导目标的子集。强准备→事前吹风（融入领导意见）→"熬"字诀（挖掘未满足需求，不给回避机会）→主动设置反馈点（不等领导来查）。',src:'脱不花05讲'},
+   {title:'终结者法则',desc:'每次沟通形成闭环。反向叙述三步：响应情绪→确认事实→明确行动。拒绝烂尾——结束前确认"谁在什么时候做什么"。沟通的目的不是说赢对方，而是达成行动共识。',src:'脱不花06讲'}],
+  [['教练对话','今天至少一次用"你觉得呢？"替代"你应该这样做"','第11讲'],['行为建模','发现一个好行为时追问"你是怎么做到的？"而非只说"干得好"','第09讲'],['挖掘练习','被拒绝后不问"为什么不行"，问"您觉得应该怎么改善"','第10讲'],['乔哈里窗自查','遇到下属犯错时，先问自己"他是不会，还是不愿？"默认选择"不会"','第11讲']],
+  [['说服实战','选一个重要方案，做一次完整说服周：研究对方年度计划→收集2个最佳实践→先吹风后上会','第10讲'],['绩效面谈模拟','准备一次绩效谈话：设计开场打分→准备可视化道具→练好换框架的三句话','第15讲'],['辅导演练','找一次辅导机会：先植入目标（"我希望你更好"）→发现盲区→创建结界→只教方法','第11讲'],['矛盾调解','遇到团队冲突时，用补网四步走一遍：释放→否定→重建→最小改善','第18讲'],['闭环审计','回顾过去一周所有未闭环的沟通，逐个用反向叙述补上确认','终结者法则'],['激励升级','发现一个好经验后，帮这个人争取一个分享机会（哪怕是部门内）','第09讲']],
+  ['用激励公式让至少一个人主动说出了他的工作方法','靠强准备+吹风说服过一次原本不同意的关键干系人','做过一次"换框架"的绩效谈话（不只是打分，而是给人新视角）','成功调解过一次团队矛盾（不是站队，是补网）','被拒绝后做到了不纠缠而是挖掘改善空间','每次重要沟通结束后都形成了行动闭环（谁/什么/什么时候）'],
+
+<w:p/>)}
+
+${h1('🏆 大师段位：融会贯通，塑造文化')}
+${p('学习目标：在任何沟通场景中自然地同时展现开放性+目标感+建设性。用工程思维系统化解决问题。不再需要背公式——公式已经变成本能。开始通过自己的行为塑造团队的沟通文化。')}
+
+${h3('三大通用能力——脱不花沟通体系的核心')}
+${tbl(['能力','核心','体现','大师级表现'],[['开放性','不急于下结论，先充分收集信息','不问"你听懂了吗"问"我说明白了吗"','让人愿意对你说真话'],['目标感','方案力——每提目标必带方案','把"我的目标"翻译成"我们的方案"','对方觉得"这本来就是我想做的"'],['建设性','所有沟通必须导向行动','"来，我们抓抓落实"','团队形成"说完了必有人跟进"的习惯']])}
+
+${h3('🏋️ 大师级练习')}
+${tbl(['频率','练习','怎么做','来源'],[['每周','三大能力自评','回顾本周最重要的3次沟通，在开放性/目标感/建设性三个维度各打几分（1-10）','脱不花体系'],['每周','沉默实验','在一次讨论中全程不说话，只观察——团队自发的对话质量如何？','辅导/主持会议'],['每周','公式遗忘','选一个沟通场景，不套任何公式，完全凭直觉处理，事后复盘','自我修炼'],['每月','文化审计','匿名收集团队对"沟通氛围"的评价：敢说真话吗？反馈及时吗？会议高效吗？','自我修炼'],['每月','方法论输出','把你最擅长的沟通方法写成一页纸分享给团队','最佳实践'],['每月','培养一个导师对象','选一个初级同事，用三个月时间帮他建立基本沟通能力','辅导/激励']],[2000,2500,3026,1526])}
+
+${h3('🏆 大师标志（非清单，是观察）')}
+${['你不再需要想"该用哪个公式"——合适的话自然就出来了','别人开始用你说过的话来指导他们自己的沟通','有人专门来找你请教"这种情况我该怎么跟他说"','你在不在场，团队的沟通质量差不多','你能在听完一场会议后，三句话说清"刚才到底达成了什么共识"','你发现自己说的话越来越短，但分量越来越重'].map(t=>pi('• '+t)).join('')}
+
+${h1('附录：17个核心沟通公式速查表')}
+${tbl(['#','场景','公式','一句话要领'],[['01','破冰','双线定位+展现关切+交出自己','让对方获得掌控感'],['02','赞美','发现并指出对方的独特行为','轻轻地/深深地/常常地'],['03','安慰','轻度介入+提供支持','不要深度卷入'],['04','即兴发言','万能开头+谈感受/谈行动','不是展示水平，是传递态度'],['05','求助','别人帮得了+自己值得帮','先干为敬再开口'],['06','目标感','方案力','每提目标必带方案'],['07','建设性','把沟通导向行动','来，我们抓抓落实'],['08','批评','控制环境+定义问题+刷新动作+反馈点+重启','告诉他怎么做才对'],['09','提意见','定义双方关系+提供具体建议','带方案来，先证明是自己人'],['10','主持会议','行为设计+控场','80%沟通在会前完成'],['11','道歉','关闭过去+开启未来','告诉对方"你是对的"'],['12','拒绝','开门见山+移花接木','第一时间+第一人称'],['13','激励','赞美+行为建模','你怎么做到的？'],['14','说服','强准备+吹风+慢熬','让他觉得这事本来就是他想做的'],['15','辅导','植入目标+发现盲区','只教行动方法，不教价值观'],['16','绩效谈话','透明化+换框架','趁注意力集中换认知框架'],['17','调解矛盾','释放情绪+否定情绪+重建目标+最小改善','补网而非解扣']])}
+
+${h1('附录：罗砚职场写作四件套')}
+${tbl(['文档类型','公式','核心心法','常见错误'],[['工作计划','个人目标=关联组织目标+SMART量化+进度表','在不确定中定出自己的确定性','写成待办事项清单'],['年终述职','工作总结+能力盘点+明年计划','面向明年做竞聘，不是面向过去列成绩','写"认真细致、责任心强"'],['申请','资源回报+风险提示','让领导看到资源投入能带来什么新增价值','写"我会克勤克勉"'],['项目复盘','定义问题+操作步骤+决策依据+正反案例','留给下一次继任者的攻略','写成给自己的备忘录']])}
+
+${p('')}
+${boldP('使用说明：你对号入座找到段位，每天20分钟练1-2项，每周做一次自查，每3个月对照升段清单。沟通不是看书学会的，是练出来的。')}
+${boldP('沟通专项阅读路径（配合项目管理体系中的33本书）：一分钟经理人→人件→影响力→麦肯锡方法→卓有成效的管理者→德鲁克合集。')}
+${p('')}${p('—— 文档完 ——  |  生成日期: 2026-05-05  |  来源: 罗砚《职场写作训练营》+ 脱不花《沟通训练营》')}
+</w:body></w:document>`}
+
+const zip={files:[],add(n,c){this.files.push({name:n,content:typeof c==='string'?new TextEncoder().encode(c):c})},
+async generate(){const e=new TextEncoder();const cd=[];let o=0;const entries=[];
+for(const f of this.files){const nb=e.encode(f.name),c=f.content,cr=crc32(c);
+const lh=new Uint8Array(30+nb.length);const v=new DataView(lh.buffer);
+v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0,true);v.setUint16(8,0,true);
+v.setUint32(10,0,true);v.setUint32(14,cr,true);v.setUint32(18,c.length,true);v.setUint32(22,c.length,true);
+v.setUint16(26,nb.length,true);lh.set(nb,30);
+const ed=new Uint8Array(lh.length+c.length);ed.set(lh,0);ed.set(c,lh.length);
+entries.push(ed);cd.push({name:f.name,nb,cr,size:c.length,offset:o});o+=ed.length}
+let cds=0;const cdp=[];
+for(const e of cd){const cr=new Uint8Array(46+e.nb.length);const v=new DataView(cr.buffer);
+v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0,true);
+v.setUint16(10,0,true);v.setUint32(12,0,true);v.setUint32(16,e.cr,true);v.setUint32(20,e.size,true);
+v.setUint32(24,e.size,true);v.setUint16(28,e.nb.length,true);v.setUint32(42,e.offset,true);cr.set(e.nb,46);cdp.push(cr);cds+=cr.length}
+const eoc=new Uint8Array(22);const ev=new DataView(eoc.buffer);
+ev.setUint32(0,0x06054b50,true);ev.setUint16(8,cd.length,true);ev.setUint16(10,cd.length,true);
+ev.setUint32(12,cds,true);ev.setUint32(16,o,true);
+const total=o+cds+22;const r=new Uint8Array(total);let p=0;
+for(const e of entries){r.set(e,p);p+=e.length}for(const c of cdp){r.set(c,p);p+=c.length}r.set(eoc,p);
+return new Blob([r],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}};
+function crc32(d){let c=0xFFFFFFFF;for(let i=0;i<d.length;i++){c^=d[i];for(let j=0;j<8;j++)c=(c>>>1)^(c&1?0xEDB88320:0)}return(c^0xFFFFFFFF)>>>0}
+
+function stylesXml(){return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:styleId="Normal" w:default="1"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:sz w:val="22"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:before="360" w:after="160"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:b/><w:sz w:val="32"/><w:color w:val="${H1}"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:before="240" w:after="120"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:eastAsia="${F}"/><w:b/><w:sz w:val="28"/><w:color w:val="${H1}"/></w:rPr></w:style></w:styles>`}
+
+async function generate(){
+  zip.add('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
+  zip.add('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  zip.add('word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+  zip.add('word/document.xml',doc());zip.add('word/styles.xml',stylesXml());
+  const b=await zip.generate();const u=URL.createObjectURL(b);
+  const a=document.createElement('a');a.href=u;a.download='沟通四段位练习体系.docx';a.click();
+  URL.revokeObjectURL(u);document.getElementById('done').style.display='block';
+}
+</script></body></html>
